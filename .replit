@@ -1,5 +1,11 @@
 modules = ["python-3.11"]
 
+# Canal Nix reciente: trae expat >= 2.6 (símbolo XML_SetReparseDeferralEnabled),
+# que el Python del módulo necesita. Con un canal viejo (23_11 = expat 2.5) pyexpat
+# rompe al importar (pip lo usa vía xmlrpc).
+[nix]
+channel = "stable-24_05"
+
 run = "python3 -m pip install -q -r requirements.txt && python3 -m streamlit run app.py --server.port 8080 --server.address 0.0.0.0 --server.headless true"
 
 [deployment]
