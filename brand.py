@@ -7,10 +7,26 @@ si cambia la marca corporativa.
 
 from __future__ import annotations
 
+import logging
+
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+# Silenciar el spam de "findfont: Font family ... not found" en entornos sin las
+# fonts de marca (p. ej. Replit). matplotlib cae a DejaVu Sans igual.
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
+
+
+def _pick_font() -> str:
+    """Primera font disponible de la lista de marca; DejaVu Sans siempre existe."""
+    disponibles = {f.name for f in font_manager.fontManager.ttflist}
+    for fam in ("IBM Plex Sans", "Liberation Sans", "DejaVu Sans"):
+        if fam in disponibles:
+            return fam
+    return "DejaVu Sans"
 
 # Paleta corporativa (consistente con la plantilla Quarto/Typst del repo)
 BRAND = {
@@ -40,7 +56,7 @@ def apply_brand(base_size: float = 9.0) -> None:
     """Aplica el estilo de marca a matplotlib globalmente."""
     plt.rcParams.update(
         {
-            "font.family": ["IBM Plex Sans", "Liberation Sans", "DejaVu Sans"],
+            "font.family": _pick_font(),
             "font.size": base_size,
             "axes.titlesize": base_size + 3,
             "axes.titleweight": "bold",
