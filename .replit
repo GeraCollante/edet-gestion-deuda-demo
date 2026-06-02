@@ -1,7 +1,6 @@
-run = "python3 -m pip install -q -r requirements.txt && python3 -m streamlit run app.py --server.port 8080 --server.address 0.0.0.0 --server.headless true"
+modules = ["python-3.11"]
 
-[nix]
-channel = "stable-23_11"
+run = "python3 -m pip install -q -r requirements.txt && python3 -m streamlit run app.py --server.port 8080 --server.address 0.0.0.0 --server.headless true"
 
 [deployment]
 run = ["sh", "-c", "python3 -m pip install -q -r requirements.txt && python3 -m streamlit run app.py --server.port 8080 --server.address 0.0.0.0 --server.headless true"]
